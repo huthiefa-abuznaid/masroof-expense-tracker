@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark],[data-theme=dark] *));
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --primary: #059669;
+  --secondary: #0f766e;
+  --accent: #f59e0b;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --brand: #04634e;
+  --highlight: #d1fae5;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --warning: #d97706;
+  --destructive: #dc2626;
+  --ring: #047857;
+  --radius: 1rem;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --border: #334155;
+  --muted: #334155;
+  --muted-foreground: #cbd5e1;
+  --brand: #6ee7b7;
+  --highlight: #134e4a;
+  --ring: #5eead4;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-card-foreground: var(--foreground);
+  --color-primary-foreground: #051c17;
+  --color-secondary-foreground: white;
+  --color-accent-foreground: #0f172a;
+  --radius-2xl: var(--radius);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground tabular-nums;
+    font-family: "Inter Variable", Arial, sans-serif;
+  }
+  html:lang(ar) body,
+  span:lang(ar) {
+    font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  }
+  span:lang(en) {
+    font-family: "Inter Variable", Arial, sans-serif;
+  }
+  button,
+  a {
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  button[aria-pressed="true"] {
+    outline: 1px solid var(--brand);
+  }
+  :is(a, button):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  h2 {
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@layer base {
+  input,
+  select,
+  textarea {
+    @apply min-h-11 max-w-full min-w-0 rounded-xl border bg-card px-3 py-2 text-sm text-foreground;
+  }
+  label {
+    @apply grid min-w-0 gap-2 text-sm font-medium;
+  }
+  label > * {
+    width: 100%;
+  }
+  :where(input, textarea, select, summary):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  dialog[open],
+  main [data-slot="card"] {
+    animation: rise 0.16s ease-out;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  main,
+  dialog {
+    overflow-wrap: anywhere;
+  }
+  th {
+    text-align: start;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(3px);
+  }
+}
+.primary,
+.danger {
+  @apply px-4 text-white;
+}
+.primary {
+  @apply bg-emerald-700 hover:bg-secondary;
+}
+.danger {
+  @apply bg-red-700 hover:bg-red-800;
+}
+.sub {
+  @apply text-sm leading-6 text-muted-foreground;
+}
+.form-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+.ledger {
+  @apply w-full text-sm;
+}
+.ledger th {
+  @apply bg-muted/60 text-xs font-semibold text-muted-foreground;
+}
+.ledger :is(th, td) {
+  @apply px-3 py-3;
+}
+.ledger tbody tr {
+  @apply border-t hover:bg-muted/50;
+}
+.ledger td:first-child {
+  max-width: 18rem;
+}
+@container (width < 53rem) {
+  .ledger,
+  .ledger tbody {
+    display: block;
+  }
+  .ledger thead {
+    @apply sr-only;
+  }
+  .ledger tbody tr {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-2 p-4;
+  }
+  .ledger td:first-child {
+    width: 100%;
+    max-width: none;
+  }
+  .ledger td {
+    padding: 0;
+  }
+  .ledger td:nth-child(5) {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .ledger td:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+[data-density="compact"] .ledger :is(td, th) {
+  padding-block: 0.35rem;
+}
+[data-density="compact"] .expense-card {
+  gap: 0.45rem;
+  padding: 0.75rem;
+}
+main,
+dialog {
+  overflow-wrap: anywhere;
+}
